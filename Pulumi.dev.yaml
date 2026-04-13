@@ -1,0 +1,4 @@
+config:
+  setup-azure-insights:issuer: https://api.pulumi.com/oidc
+  setup-azure-insights:projectName: insights-setup
+  setup-azure-insights:envName: azure-insights
