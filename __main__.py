@@ -39,10 +39,10 @@ service_principal = azuread.ServicePrincipal("esc-sp",
 
 
 for subscription_id in azure_subscription_ids:
-    CONTRIBUTOR = pulumi.Output.format("/subscriptions/{0}/providers/Microsoft.Authorization/roleDefinitions/b24988ac-6180-42a0-ab88-20f7382dd24c", subscription_id)
+    READER = pulumi.Output.format("/subscriptions/{0}/providers/Microsoft.Authorization/roleDefinitions/acdd72a7-3385-48ef-bd42-f606fba81ae7", subscription_id)
 
     role_assignment = azure_native.authorization.RoleAssignment("esc-role-assignment",
-                                                                role_definition_id=CONTRIBUTOR,
+                                                                role_definition_id=READER,
                                                                 principal_id=service_principal.object_id,
                                                                 principal_type="ServicePrincipal",
                                                                 scope=pulumi.Output.format("/subscriptions/{0}", subscription_id)
